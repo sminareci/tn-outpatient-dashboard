@@ -95,9 +95,12 @@ charge["allowed_per_charge"] = charge["avg_allowed"] / charge["avg_charge"]
 charge = charge.sort_values("allowed_per_charge", ascending=False).head(15)
 st.bar_chart(charge.set_index("Rndrng_Prvdr_Org_Name")["allowed_per_charge"])
 
-# ---------- Chart 3: urban/rural comparison (q6, unfiltered) ----------
-st.subheader("Payment per service by area type (metropolitan vs. micropolitan vs. rural)")
+# ---------- Chart 3: urban/rural comparison (q6, unfiltered — statewide reference) ----------
+st.subheader(
+    "Payment per service by area type (metropolitan vs. micropolitan vs. rural) — statewide reference"
+)
 st.bar_chart(q6.set_index("area_type")["avg_payment_per_service"])
+st.caption("Statewide comparison; not affected by the filters above.")
 
 # ---------- Data table ----------
 st.subheader("Filtered data")
